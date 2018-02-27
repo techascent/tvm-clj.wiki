@@ -29,18 +29,10 @@ Note that the language consists of two subsections, algorithm and schedule defin
 
 * *Func* - a pure function, defining image values over some domain.
 * *Var* - a free variable in the domain of a function.
-* *IterDom* - a multi-dimension iteration domain, effectively an
-ordered list of bounded variables.[In the current implementation,
-what I here call an IterDom is instead named RDom.]
-* *Expr* - an expression defining the value of a function in terms
-of the free variables which make up its domain, as well as
-constants, iteration domains, parameters, and the application
-of other functions.
-* *Image* - an immutable reference to an external memory buer,
-visible to the algorithm as a function which may be applied
-only over the finite domain given by the image’s dimensions.
-* *Param* - a runtime variable parameter, providing a scalar argument
-to the algorithm.
+* *IterDom* - a multi-dimension iteration domain, effectively an ordered list of bounded variables.[In the current implementation, what I here call an IterDom is instead named RDom.]
+* *Expr* - an expression defining the value of a function in terms of the free variables which make up its domain, as well as constants, iteration domains, parameters, and the application of other functions.
+* *Image* - an immutable reference to an external memory buffer, visible to the algorithm as a function which may be applied only over the finite domain given by the image’s dimensions.
+* *Param* - a runtime variable parameter, providing a scalar argument to the algorithm.
 * *update-definitions* - Beyond their initial pure definition, functions may have one or more recursive update definitions, which redefine the value at points given by an output coordinate expression in terms of prior values of the function.
 * *guard-bands* - since functions are defined over an infinite domain, boundary conditions can be handled safely and efficiently by computing arbitrary guard bands of extra values as needed. Guard bands are a common pattern in image processing code, both for performance concerns like alignment, and for safety.
 
