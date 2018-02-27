@@ -43,3 +43,30 @@ only over the finite domain given by the image’s dimensions.
 to the algorithm.
 * *update-definitions* - Beyond their initial pure definition, functions may have one or more recursive update definitions, which redefine the value at points given by an output coordinate expression in terms of prior values of the function.
 * *guard-bands* - since functions are defined over an infinite domain, boundary conditions can be handled safely and efficiently by computing arbitrary guard bands of extra values as needed. Guard bands are a common pattern in image processing code, both for performance concerns like alignment, and for safety.
+
+### Language Concepts
+* > When the four output, two-stage blur is split into two tiles, we introduced five pixels of redundant excess computation. In general, the amount of excess computation is proportional both to the amount of reuse in the original graph—the number of consumer tasks which depend on each producer, given by the size of the stencil—and also to the granularity at which the graph is split.
+
+  > Together, parallelism, locality, and the total amount of computation are fundamentally in tension in the organization of computation. (this is not a limitation of the series-parallel structure, but applies similarly to any parallel organization.). In practice, the ideal organization for a given algorithm on a given architecture must balance all three, the possible choices for how to do so are combinatorially complex, and the best choice subtle and unpredictable.
+
+1. The work, defined as the number of leaf tasks, gives the total size of the problem to be computed.
+2. Conversely, the span (or critical path) of the whole graph—the length of the longest path which cannot be executed in parallel—gives an upper bound on the parallel speedup assuming infinite parallel processors.
+
+
+Given these two terms, the amount of parallelism in a given organization can be understood as the work/span ratio.
+
+1. The intrinsic algorithm defines a basic graph of tasks connected
+by dependence edges.
+2. The organization optionally duplicates nodes to split shared dependence
+edges; hierarchically groups tasks for nested parallel
+execution; overlays this graph with ordering edges; and finally
+overlays the graph with reuse edges, mapping the output of
+tasks to shared memory locations.
+
+* *Locality* relates to the reuse distance between dependent tasks along the order of computation.
+* *Parallelism* is summarized by the work span ratio in the scheduled graph.
+* *Task granularity* is given by the work within a single parallel task.
+* *Redundant work* corresponds to the number of nodes executed relative to the minimum number required by the intrinsic algorithm.
+* *Storage footprint* corresponds to the number of nodes without incoming reuse edges.
+* *Allocation granularity* relates to the ratio of storage footprint to the number of unique allocation groups.
+
