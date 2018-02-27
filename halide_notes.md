@@ -1,5 +1,10 @@
 [thesis](http://people.csail.mit.edu/jrk/jrkthesis.pdf)
 
-* " the organization of
+* "the organization of
 computations and data for a given algorithm is constrained by a fundamental tension between
 parallelism, locality, and redundant computation of shared values" - This is addressed by a systematic model of schedules.
+
+* [Stencil computation](https://en.wikipedia.org/wiki/Stencil_code) - repeated application of kernel across a dataset. 
+
+* [loop fusion](https://en.wikipedia.org/wiki/Loop_fission_and_fusion)
+* [loop fusion + tiling slides](https://www.cs.indiana.edu/~achauhan/Teaching/B629/2010-Fall/StudentPresns/LoopFusionTiling.pdf)
