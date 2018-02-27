@@ -10,3 +10,5 @@
 
 
 * > I believe the right way to program image processing pipelines is to separate the intrinsic algorithm—what is computed—from the concerns of eciently organizing it for machine execution—decisions about storage and the ordering of computation.
+
+* > this is also why libraries of optimized code cannot deliver efficient performance when building real image processing pipelines: individually optimized subroutines do not compose into an optimized whole, since they cannot reorganize computation for locality or parallel execution across function boundaries.
