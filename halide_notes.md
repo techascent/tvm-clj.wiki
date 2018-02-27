@@ -1,8 +1,7 @@
 [thesis](http://people.csail.mit.edu/jrk/jrkthesis.pdf)
 
-* "the organization of
-computations and data for a given algorithm is constrained by a fundamental tension between
-parallelism, locality, and redundant computation of shared values" - This is addressed by a systematic model of schedules.
+* > the organization of computations and data for a given algorithm is constrained by a fundamental tension between parallelism, locality, and redundant computation of shared values 
+  - This is addressed by a systematic model of schedules.
 
 * [Stencil computation](https://en.wikipedia.org/wiki/Stencil_code) - repeated application of kernel across a dataset. 
 
@@ -10,7 +9,4 @@ parallelism, locality, and redundant computation of shared values" - This is add
 * [loop fusion + tiling slides](https://www.cs.indiana.edu/~achauhan/Teaching/B629/2010-Fall/StudentPresns/LoopFusionTiling.pdf)
 
 
-* "I believe the right way to program image processing pipelines
-is to separate the intrinsic algorithm—what is computed—from
-the concerns of eciently organizing it for machine execution—
-decisions about storage and the ordering of computation."
+* > I believe the right way to program image processing pipelines is to separate the intrinsic algorithm—what is computed—from the concerns of eciently organizing it for machine execution—decisions about storage and the ordering of computation.
